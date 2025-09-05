@@ -36,6 +36,29 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+    flavorDimensions("product", "side")
+    productFlavors {
+        create("bike") {
+            dimension = "product"
+            applicationIdSuffix = ".bike"
+            manifestPlaceholders["appName"] = "Bike"
+        }
+        create("car") {
+            dimension = "product"
+            applicationIdSuffix = ".car"
+            manifestPlaceholders["appName"] = "Car"
+        }
+        create("client") {
+            dimension = "side"
+            manifestPlaceholders["appNameSuffix"] = ""
+        }
+        create("admin") {
+            dimension = "side"
+            applicationIdSuffix = ".admin"
+            manifestPlaceholders["appNameSuffix"] = ".Admin"
+        }
+    }
 }
 
 dependencies {
