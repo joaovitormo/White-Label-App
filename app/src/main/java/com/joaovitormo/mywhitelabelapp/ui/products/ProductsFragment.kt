@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.joaovitormo.mywhitelabelapp.databinding.FragmentProductsBinding
+import com.joaovitormo.mywhitelabelapp.ui.products.addproduct.AddProductFragment
 
 class ProductsFragment : Fragment() {
 
@@ -19,5 +20,10 @@ class ProductsFragment : Fragment() {
     ): View {
         _binding = FragmentProductsBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        AddProductFragment().show(this.parentFragmentManager, "MyBottomSheetTag")
     }
 }
