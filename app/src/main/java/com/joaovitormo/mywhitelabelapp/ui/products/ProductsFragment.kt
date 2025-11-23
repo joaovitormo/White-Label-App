@@ -5,13 +5,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import com.joaovitormo.mywhitelabelapp.databinding.FragmentProductsBinding
-import com.joaovitormo.mywhitelabelapp.ui.products.addproduct.AddProductFragment
+import com.joaovitormo.mywhitelabelapp.ui.addproduct.AddProductFragment
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ProductsFragment : Fragment() {
 
     private var _binding: FragmentProductsBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: ProductsViewModel by viewModels()
+
+    private val productsAdapter = ProductsAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -24,6 +31,27 @@ class ProductsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        AddProductFragment().show(this.parentFragmentManager, "MyBottomSheetTag")
+        setRecyclerView()
+        observeVMEvents()
+
+        viewModel.getProducts()
+    }
+
+    private fun setRecyclerView() {
+        binding.recyclerProducts.run {
+            setHasFixedSize(true)
+            adapter = productsAdapter
+        }
+    }
+
+    private fun observeVMEvents() {
+        viewModel.productsData.observe(viewLifecycleOwner) { products ->
+            productsAdapter.submitList(products)
+        }
+    }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
     }
 }

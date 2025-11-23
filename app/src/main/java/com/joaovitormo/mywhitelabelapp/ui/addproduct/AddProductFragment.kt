@@ -1,4 +1,4 @@
-package com.joaovitormo.mywhitelabelapp.ui.products.addproduct
+package com.joaovitormo.mywhitelabelapp.ui.addproduct
 
 import android.net.Uri
 import android.os.Bundle
@@ -6,11 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import com.joaovitormo.mywhitelabelapp.databinding.FragmentAddProductBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.textfield.TextInputLayout
 import com.joaovitormo.mywhitelabelapp.util.CurrencyTextWatcher
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AddProductFragment : BottomSheetDialogFragment() {
 
     private var _binding: FragmentAddProductBinding? = null
@@ -24,7 +27,7 @@ class AddProductFragment : BottomSheetDialogFragment() {
             binding.imageProduct.setImageURI(uri)
         }
 
-    private lateinit var viewModel: AddProductViewModel
+    private val viewModel: AddProductViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -70,6 +73,8 @@ class AddProductFragment : BottomSheetDialogFragment() {
         binding.buttonAddProduct.setOnClickListener {
             val description = binding.inputDescription.text.toString()
             val price = binding.inputPrice.text.toString()
+
+            viewModel.createProduct(description, price, imageUri)
 
         }
 

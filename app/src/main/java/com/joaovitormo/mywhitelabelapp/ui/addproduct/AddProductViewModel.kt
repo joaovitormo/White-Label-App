@@ -1,4 +1,4 @@
-package com.joaovitormo.mywhitelabelapp.ui.products.addproduct
+package com.joaovitormo.mywhitelabelapp.ui.addproduct
 
 import android.net.Uri
 import android.util.Log
@@ -9,9 +9,12 @@ import androidx.lifecycle.viewModelScope
 import com.joaovitormo.mywhitelabelapp.R
 import com.joaovitormo.mywhitelabelapp.domain.usecase.CreateProductUseCase
 import com.joaovitormo.mywhitelabelapp.util.fromCurrency
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AddProductViewModel(
+@HiltViewModel
+class AddProductViewModel @Inject constructor(
     private val createProductUseCase: CreateProductUseCase
 ) : ViewModel() {
 
