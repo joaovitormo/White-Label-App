@@ -10,8 +10,9 @@ import com.joaovitormo.mywhitelabelapp.util.STORAGE_IMAGES
 import java.util.UUID
 import kotlin.coroutines.suspendCoroutine
 import com.joaovitormo.mywhitelabelapp.BuildConfig
+import javax.inject.Inject
 
-class FirebaseProductDataSource(
+class FirebaseProductDataSource @Inject constructor(
     firebaseFirestore: FirebaseFirestore, firebaseStorage: FirebaseStorage
 ) : ProductDataSource {
 

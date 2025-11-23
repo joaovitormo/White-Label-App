@@ -2,8 +2,9 @@ package com.joaovitormo.mywhitelabelapp.domain.usecase
 
 import android.net.Uri
 import com.joaovitormo.mywhitelabelapp.data.ProductRepository
+import javax.inject.Inject
 
-class UploadProductImageUseCaseImpl(
+class UploadProductImageUseCaseImpl @Inject constructor(
     private val productRepository: ProductRepository
 ) : UploadProductImageUseCase {
 
