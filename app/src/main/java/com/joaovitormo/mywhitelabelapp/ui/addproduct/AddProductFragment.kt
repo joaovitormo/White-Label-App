@@ -57,6 +57,13 @@ class AddProductFragment : BottomSheetDialogFragment() {
         viewModel.priceFieldErrorResId.observe(viewLifecycleOwner) { stringResId ->
             binding.inputLayoutPrice.setError(stringResId)
         }
+
+        viewModel.productCreated.observe(viewLifecycleOwner) { product ->
+            findNavController().run {
+                previousBackStackEntry?.savedStateHandle?.set(PRODUCT_KEY, product)
+                popBackStack()
+            }
+        }
     }
 
     private fun TextInputLayout.setError(stringResId: Int?) {
