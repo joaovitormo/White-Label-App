@@ -28,7 +28,7 @@
         app:layout_constraintEnd_toEndOf="@+id/image_product"
         app:layout_constraintStart_toStartOf="@+id/image_product"
         app:layout_constraintTop_toBottomOf="@+id/image_product"
-        tools:text="Bicicleta BTT ST 100 Amarelo Rockrider" />
+        tools:text="Bicicleta BTT ST 100" />
 
     <TextView
         android:id="@+id/text_price"
